@@ -12,7 +12,8 @@ description: Versioning and packaging rules for the Lyrion Kodi add-on. Use when
    - Stage the files from `git ls-files -c -o --exclude-standard`, copying each into a temp directory under `plugin.audio.lyrion/`.
    - Zip that directory so the archive's top folder is `plugin.audio.lyrion/`.
    - Do not include `.git`, existing ZIPs, `kodi.log`, `__pycache__`, or `.DS_Store`.
-3. Verify the ZIP contains the new `addon.xml` version and the changed files.
+   - Untracked files only belong in the ZIP if they are new add-on assets (for example under `resources/`). The user sometimes leaves unrelated files in the repo root (images and so on); check the `git status` list and leave those out.
+3. Verify the ZIP contains the new `addon.xml` version and the changed files, and list its contents to confirm nothing unrelated is inside.
 4. Leave the change uncommitted. Do not commit, push, tag, or publish.
 
 The ZIP files are gitignored by `plugin.audio.lyrion-*-kodi21.zip`. Keep old ZIPs in the repo root; do not delete them.

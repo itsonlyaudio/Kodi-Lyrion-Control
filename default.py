@@ -26,15 +26,23 @@ HANDLE = int(sys.argv[1])
 PLAYLIST_CONTROL_ID = 300
 REFRESH_CONTROL_ID = 104
 ACTION_NAV_BACK = 92
+ACTION_PLAYER_PLAYPAUSE = 229
 REPEAT_CONTROL_ID = 107
 SHUFFLE_CONTROL_ID = 109
 PLAYLIST_PAGE_SIZE = 100
 GUI_SOUND_MODE_SETTING = "audiooutput.guisoundmode"
-PROGRESS_LEFT = 60 + 140
+PROGRESS_LEFT = 60 + 190
+TIME_LABEL_LEFT = 60 + 50
+TIME_LABEL_RIGHT = 60 + 1750
+TIME_DIGIT_ADVANCE = 17.2
+TIME_COLON_ADVANCE = 9.1
+TIME_MINUS_ADVANCE = 9.8
+TIME_TEXT_MARGIN = 4
+TIME_BAR_GAP = 20
 PROGRESS_TOP = 35 + 850
-PROGRESS_WIDTH = 1520
+PROGRESS_WIDTH = 1420
 PROGRESS_HEIGHT = 14
-VOLUME_LEFT = 60 + 1360
+VOLUME_LEFT = 60 + 1330
 VOLUME_TRACK_TOP = 35 + 28
 VOLUME_WIDTH = 200
 VOLUME_TRACK_HEIGHT = 6
@@ -365,6 +373,14 @@ class LyrionClient:
         return "{}/music/{}/cover.jpg".format(
             self.base_url, urllib.parse.quote(str(cover_id), safe="")
         )
+
+
+def play_pause_icon(mode):
+    if mode == "play":
+        return "icon-play-active.png"
+    if mode in ("pause", "paused"):
+        return "icon-pause-active.png"
+    return "icon-play.png"
 
 
 def format_time(value):
@@ -775,6 +791,7 @@ class RoundedBar:
             left, top, self.radius, height, skin_path + "/bar-cap-right.png"
         )
         self.parts = (self.left_cap, self.middle, self.right_cap)
+        self.width = 0
         for part in self.parts:
             window.addControl(part)
         self.set_width(0)
@@ -784,20 +801,55 @@ class RoundedBar:
             part.setColorDiffuse(color)
 
     def set_width(self, width):
-        if width <= 0:
-            for part in self.parts:
+        self.set_span(self.left, width)
+
+    def set_span(self, left, width):
+        previous_left, previous_right = self.left, self.left + self.width
+        self.left = left
+        if width <= 0 or (left != previous_left and self.width > 0):
+            for part in reversed(self.parts):
                 part.setVisible(False)
-            return
+            self.width = 0
+            if width <= 0:
+                return
+            previous_right = left
         width = max(width, 2 * self.radius)
-        inner_width = width - 2 * self.radius
+        self.left_cap.setPosition(left, self.top)
         self.left_cap.setVisible(True)
-        self.right_cap.setPosition(self.left + width - self.radius, self.top)
-        self.right_cap.setVisible(True)
+        # Kodi can draw a frame between control updates, so keep the middle
+        # reaching at least as far as the right cap after every single step.
+        if left + width >= previous_right:
+            self.update_middle(left, width)
+            self.update_right_cap(left, width)
+        else:
+            self.update_right_cap(left, width)
+            self.update_middle(left, width)
+        self.width = width
+
+    def update_middle(self, left, width):
+        inner_width = width - 2 * self.radius
         if inner_width > 0:
+            self.middle.setPosition(left + self.radius - 1, self.top)
             self.middle.setWidth(inner_width + 2)
             self.middle.setVisible(True)
         else:
             self.middle.setVisible(False)
+
+    def update_right_cap(self, left, width):
+        self.right_cap.setPosition(left + width - self.radius, self.top)
+        self.right_cap.setVisible(True)
+
+
+def estimate_time_width(text):
+    advance = 0.0
+    for char in text:
+        if char.isdigit():
+            advance += TIME_DIGIT_ADVANCE
+        elif char == ":":
+            advance += TIME_COLON_ADVANCE
+        elif char == "-":
+            advance += TIME_MINUS_ADVANCE
+    return advance + TIME_TEXT_MARGIN
 
 
 def kodi_jsonrpc(method, params):
@@ -854,19 +906,16 @@ class LyrionWindow(xbmcgui.WindowXML):
         skin_path = "{}/resources/skins/Default/1080i".format(
             ADDON.getAddonInfo("path")
         )
-        self.progress_track = xbmcgui.ControlImage(
-            PROGRESS_LEFT,
-            PROGRESS_TOP,
-            PROGRESS_WIDTH,
-            PROGRESS_HEIGHT,
-            skin_path + "/bar-track.png",
+        self.progress_track = RoundedBar(
+            self, PROGRESS_LEFT, PROGRESS_TOP, PROGRESS_HEIGHT, skin_path
         )
-        self.addControl(self.progress_track)
-        self.progress_track.setColorDiffuse(PROGRESS_TRACK_ALPHA + ACCENT_DEFAULT[2:])
+        self.progress_track.set_span(PROGRESS_LEFT, PROGRESS_WIDTH)
+        self.progress_track.set_color(PROGRESS_TRACK_ALPHA + ACCENT_DEFAULT[2:])
         self.progress_fill = RoundedBar(
             self, PROGRESS_LEFT, PROGRESS_TOP, PROGRESS_HEIGHT, skin_path
         )
         self.progress_fill.set_color(ACCENT_DEFAULT)
+        self.progress_span = (PROGRESS_LEFT, PROGRESS_WIDTH)
         self.volume_track = xbmcgui.ControlImage(
             VOLUME_LEFT,
             VOLUME_TRACK_TOP,
@@ -894,6 +943,7 @@ class LyrionWindow(xbmcgui.WindowXML):
         self.volume_track.setColorDiffuse(PROGRESS_TRACK_ALPHA + ACCENT_DEFAULT[2:])
         self.volume_fill.setColorDiffuse(ACCENT_DEFAULT)
         self.volume_dot.setColorDiffuse(ACCENT_DEFAULT)
+        self.volume_fill_width = 0
         self.set_volume_display(None)
         previous_owner = self.kodi_window.getProperty(REFRESH_OWNER_PROPERTY)
         self.kodi_window.setProperty(
@@ -1069,7 +1119,7 @@ class LyrionWindow(xbmcgui.WindowXML):
             self.send_command("pause", "1")
         elif action_id == 79:
             self.send_command("play")
-        elif action_id == 117:
+        elif action_id == ACTION_PLAYER_PLAYPAUSE:
             self.onClick(101)
         elif action_id == 88:
             self.change_lyrion_volume("+5")
@@ -1173,7 +1223,7 @@ class LyrionWindow(xbmcgui.WindowXML):
         self.setProperty("Artwork", artwork)
         self.setProperty("BlurredArtwork", backdrop_path)
         rgb = accent[2:]
-        self.progress_track.setColorDiffuse(PROGRESS_TRACK_ALPHA + rgb)
+        self.progress_track.set_color(PROGRESS_TRACK_ALPHA + rgb)
         self.progress_fill.set_color("FF" + rgb)
         self.volume_track.setColorDiffuse(PROGRESS_TRACK_ALPHA + rgb)
         self.volume_fill.setColorDiffuse("FF" + rgb)
@@ -1465,23 +1515,50 @@ class LyrionWindow(xbmcgui.WindowXML):
                 xbmc.LOGWARNING,
             )
 
+    def set_progress_span(self):
+        left = (
+            TIME_LABEL_LEFT
+            + estimate_time_width(self.getProperty("Position"))
+            + TIME_BAR_GAP
+        )
+        right = (
+            TIME_LABEL_RIGHT
+            - estimate_time_width(self.getProperty("Duration"))
+            - TIME_BAR_GAP
+        )
+        span = (round(left), round(right - left))
+        if span == self.progress_span:
+            return
+        self.progress_span = span
+        self.progress_track.set_span(*span)
+        self.progress_fill.set_span(span[0], self.progress_fill.width)
+
     def set_volume_display(self, volume):
         if volume is None:
             self.setProperty("Volume", "")
-            self.volume_fill.setVisible(False)
             self.volume_dot.setVisible(False)
+            self.volume_fill.setVisible(False)
+            self.volume_fill_width = 0
             return
         self.setProperty("Volume", "{}%".format(volume))
         fill_width = round(VOLUME_WIDTH * volume / 100.0)
+        dot_left = VOLUME_LEFT + fill_width - VOLUME_DOT_SIZE // 2
+        # Kodi can draw between control updates: keep the fill and dot touching.
+        if fill_width >= self.volume_fill_width:
+            self.update_volume_fill(fill_width)
+            self.volume_dot.setPosition(dot_left, VOLUME_DOT_TOP)
+        else:
+            self.volume_dot.setPosition(dot_left, VOLUME_DOT_TOP)
+            self.update_volume_fill(fill_width)
+        self.volume_dot.setVisible(True)
+        self.volume_fill_width = fill_width
+
+    def update_volume_fill(self, fill_width):
         if fill_width > 0:
             self.volume_fill.setWidth(fill_width)
             self.volume_fill.setVisible(True)
         else:
             self.volume_fill.setVisible(False)
-        self.volume_dot.setPosition(
-            VOLUME_LEFT + fill_width - VOLUME_DOT_SIZE // 2, VOLUME_DOT_TOP
-        )
-        self.volume_dot.setVisible(True)
 
     def load_playlist_page(self, direction):
         if self.client is None or not self.playlist_tracks or self.playlist_total <= 0:
@@ -1618,17 +1695,17 @@ class LyrionWindow(xbmcgui.WindowXML):
         self.set_playlist_mode_icon("shuffle", shuffle_mode)
         self.setProperty("Mode", str(mode))
         mode = str(mode).lower()
-        if mode == "play":
-            play_pause_label = "[B][COLOR FF00FF00]▶[/COLOR][/B]"
-        elif mode in ("pause", "paused"):
-            play_pause_label = "[B][COLOR FFFFCC00]||[/COLOR][/B]"
-        else:
-            play_pause_label = "▶"
-        self.setProperty("PlayPauseButtonLabel", play_pause_label)
+        self.setProperty(
+            "PlayPauseIcon",
+            "{}/resources/skins/Default/1080i/{}".format(
+                ADDON.getAddonInfo("path"), play_pause_icon(mode)
+            ),
+        )
         self.setProperty("Position", format_time(position))
         self.setProperty("Duration", format_time(duration))
+        self.set_progress_span()
         self.progress_fill.set_width(
-            round(PROGRESS_WIDTH * progress / 100.0) if duration > 0 else 0
+            round(self.progress_span[1] * progress / 100.0) if duration > 0 else 0
         )
         artwork_url = self.client.artwork_url(current)
         self.update_blurred_artwork(artwork_url)

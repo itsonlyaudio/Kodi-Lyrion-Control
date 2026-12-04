@@ -1,0 +1,40 @@
+# Kodi Media Center language file
+# Addon Name: Lyrion
+# Addon id: plugin.audio.lyrion
+# Addon Provider: itsonlyaudio
+msgid ""
+msgstr ""
+"Project-Id-Version: Lyrion\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "Lyrion server"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Discover server automatically"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Server host (if not discovered)"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Server port (if not discovered)"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Player ID (MAC address)"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Username (optional)"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Password (optional)"
+msgstr ""
+

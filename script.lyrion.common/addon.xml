@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.lyrion.common"
+       name="Now Playing (shared)"
+       version="3.0.0"
+       provider-name="itsonlyaudio">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="script.module.pil" version="5.1.0"/>
+  </requires>
+  <extension point="xbmc.python.module" library="lib"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Shared now-playing screen for music server add-ons</summary>
+    <description lang="en_GB">The full-screen now-playing interface, artwork and colour handling shared by the Lyrion and Music Assistant add-ons.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+  </extension>
+</addon>

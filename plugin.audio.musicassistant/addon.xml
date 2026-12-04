@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="plugin.audio.musicassistant"
+       name="Music Assistant"
+       version="3.0.6"
+       provider-name="itsonlyaudio">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="script.lyrion.common" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>audio</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Control a Music Assistant player</summary>
+    <description lang="en_GB">View the current track and queue, follow playback progress, and control playback on a Music Assistant server found on the local network.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+    <assets>
+      <icon>resources/music-assistant-logo.png</icon>
+    </assets>
+  </extension>
+</addon>

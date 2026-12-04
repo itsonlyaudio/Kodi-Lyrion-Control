@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon id="plugin.audio.lyrion"
        name="Lyrion"
-       version="2.4.11"
+       version="3.0.6"
        provider-name="itsonlyaudio">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
-    <import addon="script.module.pil" version="5.1.0"/>
+    <import addon="script.lyrion.common" version="3.0.0"/>
   </requires>
   <extension point="xbmc.python.pluginsource" library="default.py">
     <provides>audio</provides>

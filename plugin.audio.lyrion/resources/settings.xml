@@ -1,13 +1,53 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings version="1">
-  <section id="connection">
-    <category id="server" label="Lyrion server">
-      <setting id="auto_discover" type="bool" label="Discover server automatically" default="true"/>
-      <setting id="server_host" type="string" label="Server host (manual or fallback)" default=""/>
-      <setting id="server_port" type="integer" label="Server port (manual or fallback)" default="9000"/>
-      <setting id="player_id" type="string" label="Player ID (MAC address)" default=""/>
-      <setting id="username" type="string" label="Username (optional)" default=""/>
-      <setting id="password" type="string" label="Password (optional)" default="" option="hidden"/>
+  <section id="addon" label="-1">
+    <category id="server" label="30000">
+      <group id="1" label="-1">
+        <setting id="auto_discover" type="boolean" label="30001">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="server_host" type="string" label="30002">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string"/>
+        </setting>
+        <setting id="server_port" type="integer" label="30003">
+          <level>0</level>
+          <default>9000</default>
+          <control type="edit" format="integer"/>
+        </setting>
+        <setting id="player_id" type="string" label="30004">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string"/>
+        </setting>
+        <setting id="username" type="string" label="30005">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string"/>
+        </setting>
+        <setting id="password" type="string" label="30006">
+          <level>0</level>
+          <default/>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string">
+            <hidden>true</hidden>
+          </control>
+        </setting>
+      </group>
     </category>
   </section>
 </settings>

@@ -4,4 +4,4 @@ __MACOSX/
 __pycache__/
 *.py[cod]
 kodi.log
-plugin.audio.lyrion-*-kodi21.zip
+*-kodi21.zip

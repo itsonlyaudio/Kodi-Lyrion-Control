@@ -41,7 +41,7 @@
         <width>56</width>
         <height>56</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/lyrion-logo.png</texture>
+        <texture>$INFO[Window.Property(Logo)]</texture>
       </control>
       <control type="label">
         <left>122</left>
@@ -59,7 +59,7 @@
         <width>28</width>
         <height>28</height>
         <aspectratio>keep</aspectratio>
-        <texture colordiffuse="FFCCCCCC">special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/volume-low.png</texture>
+        <texture colordiffuse="FFCCCCCC">special://home/addons/script.lyrion.common/resources/skins/Default/1080i/volume-low.png</texture>
       </control>
       <control type="image">
         <left>1554</left>
@@ -67,7 +67,7 @@
         <width>28</width>
         <height>28</height>
         <aspectratio>keep</aspectratio>
-        <texture colordiffuse="FFCCCCCC">special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/volume-high.png</texture>
+        <texture colordiffuse="FFCCCCCC">special://home/addons/script.lyrion.common/resources/skins/Default/1080i/volume-high.png</texture>
       </control>
       <control type="label">
         <left>1590</left>
@@ -87,8 +87,8 @@
         <height>62</height>
         <font>font36</font>
         <label></label>
-        <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-        <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+        <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+        <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>white</textcolor>
@@ -103,7 +103,7 @@
         <width>70</width>
         <height>70</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
         <visible>Control.HasFocus(106)</visible>
       </control>
       <control type="image">
@@ -112,7 +112,7 @@
         <width>44</width>
         <height>44</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/menu-music.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/menu-music.png</texture>
       </control>
       <control type="image">
         <left>50</left>
@@ -285,8 +285,8 @@
         <height>82</height>
         <font>font16</font>
         <label></label>
-        <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-        <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+        <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+        <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>white</textcolor>
@@ -302,7 +302,7 @@
         <width>96</width>
         <height>96</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
         <visible>Control.HasFocus(107)</visible>
       </control>
       <control type="image">
@@ -320,8 +320,8 @@
         <height>82</height>
         <font>font36</font>
         <label></label>
-        <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-        <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+        <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+        <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>white</textcolor>
@@ -337,7 +337,7 @@
         <width>44</width>
         <height>48</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/icon-previous.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/icon-previous.png</texture>
       </control>
       <control type="image">
         <left>692</left>
@@ -345,7 +345,7 @@
         <width>96</width>
         <height>96</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
         <visible>Control.HasFocus(100)</visible>
       </control>
       <control type="button" id="101">
@@ -355,8 +355,8 @@
         <height>82</height>
         <font>font36</font>
         <label></label>
-        <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-        <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+        <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+        <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>white</textcolor>
@@ -380,7 +380,7 @@
         <width>96</width>
         <height>96</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
         <visible>Control.HasFocus(101)</visible>
       </control>
       <control type="button" id="103">
@@ -390,8 +390,8 @@
         <height>82</height>
         <font>font36</font>
         <label></label>
-        <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-        <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+        <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+        <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>white</textcolor>
@@ -407,7 +407,7 @@
         <width>44</width>
         <height>48</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/icon-next.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/icon-next.png</texture>
       </control>
       <control type="image">
         <left>1012</left>
@@ -415,7 +415,7 @@
         <width>96</width>
         <height>96</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
         <visible>Control.HasFocus(103)</visible>
       </control>
       <control type="button" id="104">
@@ -433,8 +433,8 @@
         <height>82</height>
         <font>font36</font>
         <label></label>
-        <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-        <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+        <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+        <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>white</textcolor>
@@ -450,7 +450,7 @@
         <width>96</width>
         <height>96</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
         <visible>Control.HasFocus(105)</visible>
       </control>
       <control type="button" id="109">
@@ -460,8 +460,8 @@
         <height>82</height>
         <font>font16</font>
         <label></label>
-        <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-        <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+        <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+        <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
         <align>center</align>
         <aligny>center</aligny>
         <textcolor>white</textcolor>
@@ -477,7 +477,7 @@
         <width>96</width>
         <height>96</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
         <visible>Control.HasFocus(109)</visible>
       </control>
       <control type="image">
@@ -494,7 +494,7 @@
         <width>40</width>
         <height>40</height>
         <aspectratio>keep</aspectratio>
-        <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/power.png</texture>
+        <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/power.png</texture>
       </control>
       <control type="group">
         <left>1230</left>
@@ -509,7 +509,7 @@
           <top>0</top>
           <width>570</width>
           <height>778</height>
-          <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/playlist-background.png</texture>
+          <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/playlist-background.png</texture>
         </control>
         <control type="label">
           <left>24</left>
@@ -528,8 +528,8 @@
           <height>56</height>
           <font>font30</font>
           <label>×</label>
-          <texturefocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturefocus>
-          <texturenofocus>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/button-normal.png</texturenofocus>
+          <texturefocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturefocus>
+          <texturenofocus>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/button-normal.png</texturenofocus>
           <align>center</align>
           <aligny>center</aligny>
           <textcolor>white</textcolor>
@@ -545,7 +545,7 @@
           <width>62</width>
           <height>62</height>
           <aspectratio>keep</aspectratio>
-          <texture>special://home/addons/plugin.audio.lyrion/resources/skins/Default/1080i/focus-ring.png</texture>
+          <texture>special://home/addons/script.lyrion.common/resources/skins/Default/1080i/focus-ring.png</texture>
           <visible>Control.HasFocus(108)</visible>
         </control>
         <control type="list" id="300">
